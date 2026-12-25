@@ -29,5 +29,6 @@ jobs:
         shell: bash
         run: |
           curl --location --silent --show-error --max-time 90 --retry 2 --retry-delay 10 \
+            --cookie '' --cookie-jar "$RUNNER_TEMP/memos-cookies.txt" \
             --output /dev/null --write-out 'HTTP %{http_code}; tiempo %{time_total}s\n' \
             --fail 'https://memos-sga.streamlit.app/'
